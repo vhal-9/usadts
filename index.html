@@ -199,7 +199,7 @@
       overflow:visible !important;height:auto !important;padding:0 !important;background:#fff}
     #pageWrap{height:auto !important;width:auto !important;margin:0 !important;overflow:visible !important}
     #pages{width:auto !important;transform:none !important;overflow:visible !important}
-    .sheet{box-shadow:none;margin:0;padding:0;width:auto;max-width:none;zoom:var(--sz,.85)}
+    .sheet{box-shadow:none;margin:0;padding:0;width:auto;max-width:none;zoom:var(--sz,.95)}
     .sheet + .sheet{page-break-before:always}
     @page{size:letter portrait;margin:.45in}
   }
@@ -661,7 +661,7 @@ function updateSigStatus(){
 const ZOOMS = [100, 95, 90, 85, 80, 75];
 
 function applyZoom(){
-  const z = profile.sheetZoom || 85;
+  const z = profile.sheetZoom || 95;
   document.documentElement.style.setProperty("--sz", z / 100);
   const host = $("#zoomChips");
   if(host) host.innerHTML = ZOOMS.map(v =>
