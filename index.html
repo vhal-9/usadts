@@ -143,6 +143,7 @@
   body.preview .closebar .inner{max-width:760px;margin:0 auto;display:flex;gap:8px}
 
   /* ---------- printed sheets ---------- */
+  .sheet{zoom:1}
   .sheet, .sheet *{background:transparent;border-radius:0;box-shadow:none;text-shadow:none}
   .sheet{color:#000;font-family:Arial, Helvetica, sans-serif;font-size:11pt;line-height:1.3}
   .cb{display:inline-block;width:12px;height:12px;border:1.2px solid #000;margin-right:6px;position:relative;top:2px;
@@ -198,7 +199,7 @@
       overflow:visible !important;height:auto !important;padding:0 !important;background:#fff}
     #pageWrap{height:auto !important;width:auto !important;margin:0 !important;overflow:visible !important}
     #pages{width:auto !important;transform:none !important;overflow:visible !important}
-    .sheet{box-shadow:none;margin:0;padding:0;width:auto;max-width:none}
+    .sheet{box-shadow:none;margin:0;padding:0;width:auto;max-width:none;zoom:var(--sz,.85)}
     .sheet + .sheet{page-break-before:always}
     @page{size:letter portrait;margin:.45in}
   }
@@ -272,6 +273,10 @@
           <button class="add" id="copyPrev">Copy last week's jobs</button>
           <button class="add" id="clearWk">Clear this week</button>
         </div>
+        <p class="hint" style="margin:16px 2px 8px"><b>Print size.</b> If the signature lines land on a second page,
+        step this down. If a sheet leaves a lot of blank space at the bottom, step it up. The layout stays the same
+        either way &mdash; only the overall size changes.</p>
+        <div class="chips" id="zoomChips"></div>
         <p class="hint" style="margin:12px 2px 0">When the print dialog opens: paper <b>Letter</b>, scale <b>100%</b>,
         and switch <b>off</b> headers &amp; footers so the browser doesn't stamp the URL and date on your forms.</p>
       </div>
@@ -505,6 +510,12 @@ document.addEventListener("click", e=>{
     (b.dataset.kind==="bill" ? week.days[d].bill : week.days[d].nb).splice(j,1);
     refreshDay(d); queueSave();
   }
+  if(act==="zoom"){
+    profile.sheetZoom = +b.dataset.val;
+    store.set("udts:profile", profile);
+    applyZoom(); flashSaved();
+    return;
+  }
   if(act==="chip"){
     const j = +b.dataset.idx, v = b.dataset.val;
     const item = week.days[d].nb[j];
@@ -646,6 +657,17 @@ function updateSigStatus(){
   el.classList.toggle("on", signed);
 }
 
+/* ---------------- print scale ---------------- */
+const ZOOMS = [100, 95, 90, 85, 80, 75];
+
+function applyZoom(){
+  const z = profile.sheetZoom || 85;
+  document.documentElement.style.setProperty("--sz", z / 100);
+  const host = $("#zoomChips");
+  if(host) host.innerHTML = ZOOMS.map(v =>
+    `<button class="chip${v === z ? " on" : ""}" data-act="zoom" data-val="${v}">${v}%</button>`).join("");
+}
+
 function fitPreview(){
   const pages = $("#pages"), wrap = $("#pageWrap");
   if(!pages || !pages.firstChild) return;
@@ -734,7 +756,7 @@ async function init(){
   const saved = await store.get(wkKey(weekStart));
   week = saved && saved.days ? normalize(saved) : blankWeek();
   $("#p_comments").value = week.comments || "";
-  renderDays(); renderTally();
+  renderDays(); renderTally(); applyZoom();
   initPad(); setupPad();
 }
 init();
