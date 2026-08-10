@@ -199,7 +199,7 @@
       overflow:visible !important;height:auto !important;padding:0 !important;background:#fff}
     #pageWrap{height:auto !important;width:auto !important;margin:0 !important;overflow:visible !important}
     #pages{width:auto !important;transform:none !important;overflow:visible !important}
-    .sheet{box-shadow:none;margin:0;padding:0;width:auto;max-width:none;zoom:var(--sz,.95)}
+    .sheet{box-shadow:none;margin:0;padding:0;width:auto;max-width:none;zoom:var(--sz,.9)}
     .sheet + .sheet{page-break-before:always}
     .sheet:last-child{page-break-after:avoid}
     .sheet > *:last-child{margin-bottom:0 !important}
@@ -665,7 +665,7 @@ function updateSigStatus(){
 const ZOOMS = [100, 95, 90, 85, 80, 75];
 
 function applyZoom(){
-  const z = profile.sheetZoom || 95;
+  const z = profile.sheetZoom || 90;
   document.documentElement.style.setProperty("--sz", z / 100);
   const host = $("#zoomChips");
   if(host) host.innerHTML = ZOOMS.map(v =>
@@ -754,6 +754,7 @@ async function init(){
   $("#brandImg").src = LOGO_DARK;
   const p = await store.get("udts:profile");
   if(p) profile = Object.assign(profile, p);
+  if(profile.zoomVer !== 2){ profile.sheetZoom = 90; profile.zoomVer = 2; store.set("udts:profile", profile); }
   $("#p_name").value = profile.name; $("#p_location").value = profile.location;
   $("#p_adp").value = profile.adp; $("#p_branch").value = profile.branch;
   $("#p_week").value = weekStart;
