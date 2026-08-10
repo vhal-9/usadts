@@ -1,6 +1,6 @@
 /* USA DeBusk Time Entry — offline cache.
    Bump CACHE when you change index.html so phones pick up the new version. */
-const CACHE = "udts-v18";
+const CACHE = "udts-v19";
 const CORE = [
   "./",
   "./index.html",

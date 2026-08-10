@@ -199,7 +199,7 @@
       overflow:visible !important;height:auto !important;padding:0 !important;background:#fff}
     #pageWrap{height:auto !important;width:auto !important;margin:0 !important;overflow:visible !important}
     #pages{width:auto !important;transform:none !important;overflow:visible !important}
-    .sheet{box-shadow:none;margin:0;padding:0;width:auto;max-width:none;zoom:var(--sz,.85)}
+    .sheet{box-shadow:none;margin:0;padding:0;width:auto;max-width:none;zoom:.8}
     .nbshrink{zoom:.9}
     .sheet + .sheet{page-break-before:always}
     .sheet:last-child{page-break-after:avoid}
@@ -278,14 +278,10 @@
           <button class="add" id="copyPrev">Copy last week's jobs</button>
           <button class="add" id="clearWk">Clear this week</button>
         </div>
-        <p class="hint" style="margin:16px 2px 8px"><b>Print size.</b> Leave your phone's own Scaling on 100%
-        &mdash; the sheets are already sized to fit around the URL and date stamp iPhone adds to every page.
-        Only change this if a signature line still falls onto a second page (step down) or a sheet leaves a lot
-        of blank space at the bottom (step up).</p>
-        <div class="chips" id="zoomChips"></div>
+
         <p class="hint" style="margin:12px 2px 0">When the print dialog opens: paper <b>Letter</b>, scaling
-        <b>100%</b>. On a computer you can also switch off headers &amp; footers to drop the URL and date stamp;
-        iPhone has no such option, so the sheets are sized to fit with it.</p>
+        <b>100%</b>. The sheets are already sized to fit one page each, including the URL and date stamp
+        iPhone adds and can't turn off.</p>
       </div>
     </div>
 
@@ -517,12 +513,6 @@ document.addEventListener("click", e=>{
     (b.dataset.kind==="bill" ? week.days[d].bill : week.days[d].nb).splice(j,1);
     refreshDay(d); queueSave();
   }
-  if(act==="zoom"){
-    profile.sheetZoom = +b.dataset.val;
-    store.set("udts:profile", profile);
-    applyZoom(); flashSaved();
-    return;
-  }
   if(act==="chip"){
     const j = +b.dataset.idx, v = b.dataset.val;
     const item = week.days[d].nb[j];
@@ -664,17 +654,6 @@ function updateSigStatus(){
   el.classList.toggle("on", signed);
 }
 
-/* ---------------- print scale ---------------- */
-const ZOOMS = [100, 95, 90, 85, 80, 75];
-
-function applyZoom(){
-  const z = profile.sheetZoom || 85;
-  document.documentElement.style.setProperty("--sz", z / 100);
-  const host = $("#zoomChips");
-  if(host) host.innerHTML = ZOOMS.map(v =>
-    `<button class="chip${v === z ? " on" : ""}" data-act="zoom" data-val="${v}">${v}%</button>`).join("");
-}
-
 function fitPreview(){
   const pages = $("#pages"), wrap = $("#pageWrap");
   if(!pages || !pages.firstChild) return;
@@ -757,14 +736,13 @@ async function init(){
   $("#brandImg").src = LOGO_DARK;
   const p = await store.get("udts:profile");
   if(p) profile = Object.assign(profile, p);
-  if(profile.zoomVer !== 3){ profile.sheetZoom = 85; profile.zoomVer = 3; store.set("udts:profile", profile); }
   $("#p_name").value = profile.name; $("#p_location").value = profile.location;
   $("#p_adp").value = profile.adp; $("#p_branch").value = profile.branch;
   $("#p_week").value = weekStart;
   const saved = await store.get(wkKey(weekStart));
   week = saved && saved.days ? normalize(saved) : blankWeek();
   $("#p_comments").value = week.comments || "";
-  renderDays(); renderTally(); applyZoom();
+  renderDays(); renderTally();
   initPad(); setupPad();
 }
 init();
