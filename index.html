@@ -179,13 +179,13 @@
   .vbox{position:absolute;top:0;left:0;right:0;bottom:0}
   .vbox span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);
     white-space:nowrap;letter-spacing:.06em;font-size:12pt;font-weight:600}
-  .actlist{line-height:2;font-size:10pt}
+  .actlist{line-height:1.85;font-size:10pt}
   .actlist .a{display:inline-block;margin-right:16px;white-space:nowrap}
   .ss{font-size:10.5pt;line-height:2.6;vertical-align:middle}
   .hrs{text-align:center;vertical-align:middle}
   .hrs .lab{font-size:10pt;line-height:1.3}
   .hrs .val{font-size:16pt;font-weight:700;margin-top:8px}
-  .ruled div{border-bottom:1px solid #000;height:.23in}
+  .ruled div{border-bottom:1px solid #000;height:.2in}
   .sheet > table:last-of-type{page-break-inside:avoid}
   .sigline{border-top:1px solid #000;padding-top:3px;font-size:10pt;text-align:center}
   .sigink{height:.34in;line-height:.34in;text-align:center;overflow:hidden;font-size:10.5pt;font-weight:600}
@@ -201,6 +201,10 @@
     #pages{width:auto !important;transform:none !important;overflow:visible !important}
     .sheet{box-shadow:none;margin:0;padding:0;width:auto;max-width:none;zoom:var(--sz,.95)}
     .sheet + .sheet{page-break-before:always}
+    .sheet:last-child{page-break-after:avoid}
+    .sheet > *:last-child{margin-bottom:0 !important}
+    #printRoot, #pageWrap, #pages{line-height:0 !important;font-size:0 !important}
+    .sheet{line-height:1.3;font-size:11pt}
     @page{size:letter portrait;margin:.45in}
   }
   @media (max-width:420px){
@@ -915,7 +919,7 @@ function actRow(list, on){
 function nblBlock(label, actsHtml, data){
   const d = data || { hours:0, start:"", stop:"", branch:"", desc:"" };
   const desc = d.desc
-    ? `<div style="min-height:.69in;font-size:10.5pt;padding-top:2px">${esc(d.desc)}</div>`
+    ? `<div style="min-height:.58in;font-size:10.5pt;padding-top:2px">${esc(d.desc)}</div>`
     : `<div class="ruled"><div></div><div></div><div></div></div>`;
   return `
   <tr>
@@ -954,10 +958,10 @@ function nblSheet(day, i){
   return `<div class="sheet">
     <div style="text-align:center">
       <img src="${LOGO}" alt="USA DeBusk" style="height:.78in">
-      <div style="font-size:17pt;font-weight:400;margin:6px 0 10px">Non-Billable Time Allocation</div>
+      <div style="font-size:17pt;font-weight:400;margin:4px 0 8px">Non-Billable Time Allocation</div>
     </div>
 
-    <table class="hdrgrid" style="margin-bottom:.13in">
+    <table class="hdrgrid" style="margin-bottom:.11in">
       <colgroup><col style="width:22%"><col style="width:38%"><col style="width:25%"><col style="width:15%"></colgroup>
       <tr>
         <td class="lbl">Employee (Print):</td>
@@ -967,7 +971,7 @@ function nblSheet(day, i){
       </tr>
     </table>
 
-    <table class="hdrgrid" style="margin-bottom:.13in">
+    <table class="hdrgrid" style="margin-bottom:.11in">
       <colgroup><col style="width:24%"><col style="width:18%"><col style="width:16%"><col style="width:15%">
         <col style="width:15%"><col style="width:12%"></colgroup>
       <tr>
@@ -987,10 +991,10 @@ function nblSheet(day, i){
       ${nblBlock("TRAVEL- NTT", travelActs, travel)}
     </table>
 
-    <div style="height:.25in"></div>
+    <div style="height:.18in"></div>
     ${sigRow()}
 
-    <table style="width:100%;border-collapse:collapse;margin-top:.16in;font-size:9pt">
+    <table style="width:100%;border-collapse:collapse;margin-top:.1in;font-size:9pt">
       <tr><td>USADeBusk Non-Billable/Shop Ticket</td>
           <td style="text-align:right">Revision Dated 8/31/2018</td></tr>
     </table>
